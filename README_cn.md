@@ -2,9 +2,9 @@
 
 # MobileNetV4
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-MobileNetV4 Conv 系列图像分类模型（`Small`、`Medium`、`Large`，ImageNet-1k 1000 类，timm 权重，含 bias 折叠与跨层均衡 CLE）。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+MobileNetV4 Conv 系列图像分类模型（`Small`、`Medium`、`Large`，ImageNet-1k 1000 类，timm 权重，含 bias 折叠与跨层均衡 CLE）。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -19,11 +19,11 @@ MobileNetV4 Conv 系列图像分类模型（`Small`、`Medium`、`Large`，Image
 ### 部署说明
 
 - 输入：224x224（`small` / `medium`）或 384x384（`large`）RGB ImageNet 归一化张量，量化为 WHD INT8。
-- 输出：1000 类 logits（C++ 运行时已自动兼容 C1200 INT16 与 A1000 INT8 输出张量）。
+- 输出：1000 类 logits（C++ 运行时已自动兼容 NX-5000-D016-M INT16 与 NX-3000-D008-M INT8 输出张量）。
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `mobilenetv4-small-cls` | 图像分类 | 1x3x224x224 | 1 | [819.66](benchmarks/a1000/mobilenetv4-small-cls-a1000/classify.md) | [1129.51](benchmarks/c1200/mobilenetv4-small-cls-c1200/classify.md) |
 | `mobilenetv4-medium-cls` | 图像分类 | 1x3x224x224 | 1 | [360.05](benchmarks/a1000/mobilenetv4-medium-cls-a1000/classify.md) | [500.99](benchmarks/c1200/mobilenetv4-medium-cls-c1200/classify.md) |
@@ -33,7 +33,7 @@ MobileNetV4 Conv 系列图像分类模型（`Small`、`Medium`、`Large`，Image
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `mobilenetv4-small-cls` | Imagenette2-320 val (3925 images) | Top-1 / Top-5 (%) | 83.18 / 97.32 | - | 80.15 / 95.34 |
 | `mobilenetv4-medium-cls` | Imagenette2-320 val (3925 images) | Top-1 / Top-5 (%) | 86.42 / 98.52 | - | 84.05 / 97.55 |
@@ -43,14 +43,14 @@ MobileNetV4 Conv 系列图像分类模型（`Small`、`Medium`、`Large`，Image
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `mobilenetv4-small-cls` | `mobilenetv4-small-cls-a1000` | 4.7 MiB | [1](conversion/configs/a1000/mobilenetv4-small-cls-a1000/classify.yaml) | [1](benchmarks/a1000/mobilenetv4-small-cls-a1000/classify.md) |
-| C1200 | `mobilenetv4-small-cls` | `mobilenetv4-small-cls-c1200` | 4.7 MiB | [1](conversion/configs/c1200/mobilenetv4-small-cls-c1200/classify.yaml) | [1](benchmarks/c1200/mobilenetv4-small-cls-c1200/classify.md) |
-| A1000 | `mobilenetv4-medium-cls` | `mobilenetv4-medium-cls-a1000` | 12.9 MiB | [1](conversion/configs/a1000/mobilenetv4-medium-cls-a1000/classify.yaml) | [1](benchmarks/a1000/mobilenetv4-medium-cls-a1000/classify.md) |
-| C1200 | `mobilenetv4-medium-cls` | `mobilenetv4-medium-cls-c1200` | 12.9 MiB | [1](conversion/configs/c1200/mobilenetv4-medium-cls-c1200/classify.yaml) | [1](benchmarks/c1200/mobilenetv4-medium-cls-c1200/classify.md) |
-| A1000 | `mobilenetv4-large-cls` | `mobilenetv4-large-cls-a1000` | 39.4 MiB | [1](conversion/configs/a1000/mobilenetv4-large-cls-a1000/classify.yaml) | [1](benchmarks/a1000/mobilenetv4-large-cls-a1000/classify.md) |
-| C1200 | `mobilenetv4-large-cls` | `mobilenetv4-large-cls-c1200` | 39.4 MiB | [1](conversion/configs/c1200/mobilenetv4-large-cls-c1200/classify.yaml) | [1](benchmarks/c1200/mobilenetv4-large-cls-c1200/classify.md) |
+| NX-3000-D008-M | `mobilenetv4-small-cls` | `mobilenetv4-small-cls-a1000` | 4.7 MiB | [1](conversion/configs/a1000/mobilenetv4-small-cls-a1000/classify.yaml) | [1](benchmarks/a1000/mobilenetv4-small-cls-a1000/classify.md) |
+| NX-5000-D016-M | `mobilenetv4-small-cls` | `mobilenetv4-small-cls-c1200` | 4.7 MiB | [1](conversion/configs/c1200/mobilenetv4-small-cls-c1200/classify.yaml) | [1](benchmarks/c1200/mobilenetv4-small-cls-c1200/classify.md) |
+| NX-3000-D008-M | `mobilenetv4-medium-cls` | `mobilenetv4-medium-cls-a1000` | 12.9 MiB | [1](conversion/configs/a1000/mobilenetv4-medium-cls-a1000/classify.yaml) | [1](benchmarks/a1000/mobilenetv4-medium-cls-a1000/classify.md) |
+| NX-5000-D016-M | `mobilenetv4-medium-cls` | `mobilenetv4-medium-cls-c1200` | 12.9 MiB | [1](conversion/configs/c1200/mobilenetv4-medium-cls-c1200/classify.yaml) | [1](benchmarks/c1200/mobilenetv4-medium-cls-c1200/classify.md) |
+| NX-3000-D008-M | `mobilenetv4-large-cls` | `mobilenetv4-large-cls-a1000` | 39.4 MiB | [1](conversion/configs/a1000/mobilenetv4-large-cls-a1000/classify.yaml) | [1](benchmarks/a1000/mobilenetv4-large-cls-a1000/classify.md) |
+| NX-5000-D016-M | `mobilenetv4-large-cls` | `mobilenetv4-large-cls-c1200` | 39.4 MiB | [1](conversion/configs/c1200/mobilenetv4-large-cls-c1200/classify.yaml) | [1](benchmarks/c1200/mobilenetv4-large-cls-c1200/classify.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -81,10 +81,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。Kalos 上设 `CHIP=a1000`，Aura 上设 `CHIP=c1200`。
+在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。NX-3000-D008-M 上设 `CHIP=a1000`，NX-5000-D016-M 上设 `CHIP=c1200`。
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" mobilenetv4-small-cls
